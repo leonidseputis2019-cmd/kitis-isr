@@ -4,24 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- TODO: заголовок вкладки со словом «Расписание», например «Расписание ИСр24-1 · среда» -->
-<title>TODO: заголовок</title>
+<title>Расписание ИСр24-1 · среда</title>
 </head>
 <body>
 
 <!-- TODO: <header> с единственным <h1>Расписание группы ИСр24-1</h1> -->
-
+<header> <h1> Расписание группы ИСр24-1</h1></header>
 <main>
   <!-- TODO: <section> дня:
        <h2>Среда, 18 ноября</h2>
        <ol> из трёх <li> — пары из таблицы в README.
        В каждом <li>: время в <time>08:30</time>–<time>10:00</time>,
        предмет, преподаватель, аудитория. -->
-
+<section>
+  <h2>Среда, 18 ноября</h2>
+  <ol>
+    <li>| 08:30–10:00 | Графический дизайн и мультимедиа | Морылёв К.С. | 403 |</li>
+    <li>| 10:10–11:40 | Экономика отрасли | Брускина Н.И. | 109м |</li>
+    <li>| 12:10–13:40 | Физическая культура | Чертищев В.А. | Сп. зал 3 |</li>
+  </ol>
+</section>
   <!-- TODO: таблица звонков (вт–сб):
        <table>
          <thead><tr><th>Пара</th><th>Начало</th><th>Конец</th></tr></thead>
          <tbody> …6 строк <tr><td>…</td></tr> из README… </tbody>
        </table> -->
+       <table>
+        <thead>
+          <tr><th>Графический дизайн и мультимедиа</th><th>08:30</th><th>10:00</th></tr></thead>
+          <tbody><tr><td><time>08:30</time>–<time>10:00</time></td></tr></tbody>
+          <tbody><tr><td><time>08:30</time>–<time>10:00</time></td></tr></tbody>
+          <tbody><tr><td><time>08:30</time>–<time>10:00</time></td></tr></tbody>
+          <tbody><tr><td>1</td><td>08:30</td><td>10:00</td></tr></tbody>
+          <tbody><tr><td>1</td><td>08:30</td><td>10:00</td></tr></tbody>
+          <tbody><tr><td>1</td><td>08:30</td><td>10:00</td></tr></tbody>
+       </table>
+       <h2>в ошибке 13 виноват live-server в vscode</h2>
 </main>
 
 <footer>
