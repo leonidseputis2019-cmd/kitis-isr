@@ -1,5 +1,4 @@
-/* Шаг 07 · fetch + состояния. Контракт — в README.md (там же каркас loadSchedule).
- * Рендер карточек перенеси из шага 4/5. */
+/* Шаг 07 · fetch + состояния. Контракт — в README.md. */
 
 var DATA_URL = '../../data/schedule.json';
 var lastUrl = DATA_URL;
@@ -7,18 +6,52 @@ var statusEl = document.getElementById('status');
 var retryEl = document.getElementById('retry');
 var appEl = document.getElementById('app');
 
-async function loadSchedule(url) {
-  lastUrl = url;
-  // TODO 1: статус «Загрузка…», скрыть retry, очистить #app
-  // TODO 2: fetch(url); если !response.ok → throw new Error('HTTP ' + response.status)
-  // TODO 3: var data = await response.json();
-  // TODO 4: пусто (data.days пуст или во всех днях lessons пусты) → статус «Пар нет», выход
-  // TODO 5: успех → отрисуй понедельник в #app (.lesson-card, .lesson-num), статус скрыть/«Готово»
-  // TODO 6: catch → статус «Не удалось загрузить расписание», retry.hidden = false
+/* --- рендер дня (из шага 4, но принимает объект дня из JSON) --- */
+function renderDay(day) {
+  if (!day || !day.lessons.length) {
+    appEl.innerHTML = '<p class="empty">Пар нет</p>';
+    return;
+  }
+  var cards = day.lessons.map(function (l) {
+    var room = l.room === null ? 'Дистант' : 'ауд. ' + l.room;
+    return '<div class="lesson-card">' +
+      '<span class="lesson-num">' + l.badge + '</span>' +
+      '<div><div class="lesson-subject">' + l.subject + '</div>' +
+      '<div class="lesson-meta">' + l.start + '–' + l.end + ' · ' + l.teacher + ' · ' + room + '</div></div>' +
+      '</div>';
+  }).join('');
+  appEl.innerHTML = '<h2 class="day-title">' + day.weekday + '</h2>' + cards;
 }
 
-/* Повтор — последний адрес (готово) */
+/* --- загрузка: три состояния — грузится / ошибка / пусто --- */
+async function loadSchedule(url) {
+  lastUrl = url;
+  statusEl.textContent = 'Загрузка…';
+  retryEl.hidden = true;
+  appEl.innerHTML = '';
+  try {
+    var response = await fetch(url);
+    if (!response.ok) throw new Error('HTTP ' + response.status); // 404 сам в catch не попадёт!
+    var data = await response.json();
+
+    var hasLessons = data.days && data.days.some(function (d) {
+      return d.lessons && d.lessons.length > 0;
+    });
+    if (!hasLessons) {
+      statusEl.textContent = 'Пар нет';
+      return;
+    }
+
+    renderDay(data.days[0]); // понедельник
+    statusEl.textContent = 'Готово';
+  } catch (e) {
+    statusEl.textContent = 'Не удалось загрузить расписание';
+    retryEl.hidden = false;
+  }
+}
+
+/* Повтор — последний адрес */
 retryEl.addEventListener('click', function () { loadSchedule(lastUrl); });
 
-/* Автозагрузка при открытии (готово) */
+/* Автозагрузка при открытии */
 loadSchedule(DATA_URL);
